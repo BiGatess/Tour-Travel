@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap');
+
+:root {
+    --primary-color: #FFDA22;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; 
+    background-color: #000;
+}
+
+/* ===== Cấu trúc layout chính ===== */
+#tour-cao-cap-container.hn__tour-cao-cap {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: center;
+    padding: 0 5vw 8vh 5vw; 
+    box-sizing: border-box;
+    overflow: hidden; 
+}
+
+#tour-cao-cap-container.hn__tour-cao-cap > video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+#tour-cao-cap-container.hn__tour-cao-cap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, .7);
+}
+
+#tour-cao-cap-container .hn__carousel-tour-cao-cap,
+#tour-cao-cap-container .hn__content__tour-cao-cap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+#tour-cao-cap-container .hn__carousel-tour-cao-cap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3vh;
+    margin-top: 6vh;
+}
+
+/* ===== Nội dung text bên dưới ===== */
+.hn__content__tour-cao-cap {
+    display: flex;
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.hn__content__tour-cao-cap .box-title {
+    width: 35%;
+    flex-shrink: 0;
+}
+
+.hn__content__tour-cao-cap .box-title p.number{
+  color: var(--primary-color);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1;         
+  display: inline-block;   
+  margin: 0 0 6px;         
+}
+
+.hn__content__tour-cao-cap .box-title h2.name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    text-transform: uppercase;
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+}
+
+.hn__content__tour-cao-cap .body {
+    width: 65%;
+    padding-left: 40px;
+    box-sizing: border-box;
+}
+
+.hn__content__tour-cao-cap .body p.desc {
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 25px;
+    font-size: clamp(0.9rem, 1vw, 1rem);
+}
+
+.hn__content__tour-cao-cap .body a.detail-link {
+    display: inline-block;
+    font: 600 14px 'Poppins', sans-serif;
+    color: #000;
+    background: var(--primary-color);
+    padding: 12px 32px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.hn__content__tour-cao-cap .body a.detail-link:hover {
+    background-color: #fff;
+}
+
+/* ===== Carousel 3D ===== */
+#tour-cao-cap-container .react-3d-carousel {
+    --w: 30vw;
+    --h: calc(var(--w) * 9 / 16);
+    width: var(--w);
+    height: var(--h);
+    max-width: 1000px; 
+    max-height: calc(1000px * 9 / 16);
+    
+    position: relative;
+    perspective: 1600px;
+    user-select: none;
+}
+
+#tour-cao-cap-container .react-3d-carousel .carousel {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+#tour-cao-cap-container .react-3d-carousel .carousel figure {
+    margin: 0;
+    display: block;
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+    transform-origin: 50% 50%;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+    backface-visibility: hidden;
+}
+
+#tour-cao-cap-container .react-3d-carousel .carousel figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Nút Prev / Next */
+#tour-cao-cap-container .react-3d-carousel .prev,
+#tour-cao-cap-container .react-3d-carousel .next {
+    position: absolute;
+    height: 100%;
+    width: 25%;
+    top: 0;
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: none;
+}
+#tour-cao-cap-container .react-3d-carousel .prev { left: 0; }
+#tour-cao-cap-container .react-3d-carousel .next { right: 0; }
+
+
+@media (max-width: 992px) {
+    .hn__content__tour-cao-cap {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        width: 95%;
+    }
+    .hn__content__tour-cao-cap .box-title, 
+    .hn__content__tour-cao-cap .body {
+        width: 100%;
+        padding-left: 0;
+    }
+    #tour-cao-cap-container .react-3d-carousel {
+        --w: 60vw;
+    }
+}
+
+@media (max-width: 768px) {
+    #tour-cao-cap-container .react-3d-carousel {
+        --w: 90vw;
+    }
+    #tour-cao-cap-container .react-3d-carousel .carousel figure {
+        width: 66.67%;
+    }
+}

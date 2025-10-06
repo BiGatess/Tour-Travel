@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* === BIẾN MÀU & FONT === */
+:root {
+    --primary-color: #fbd431;
+    --text-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --border-color: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000;
+    color: var(--text-color);
+}
+
+/* --- VIDEO BACKGROUND --- */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+/* --- MAIN CONTAINER & HEADER --- */
+.main-container {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.tour-header {
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.tour-header .sub-heading {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tour-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.tour-header h1 i {
+    font-size: 2.5rem;
+    vertical-align: middle;
+    color: var(--primary-color);
+}
+
+.tour-header .header-description {
+    margin: 15px 0 0 0;
+    color: #e0e0e0;
+}
+
+.tour-header .header-description a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* --- NEW TIMELINE SLIDER --- */
+.new-timeline-slider {
+    margin-bottom: 50px;
+    position: relative;
+    padding-top: 150px;
+}
+
+/* HỘP NỘI DUNG */
+.timeline-content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0; 
+    margin: 0;
+    transform: translateX(0); /* Đặt lại vị trí transform ban đầu */
+    width: 600px;
+    max-width: 90%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 15px; 
+    border-radius: 15px;
+    transition: transform 0.5s ease-in-out, opacity 0.4s ease;
+    z-index: 10;
+}
+.timeline-image-box {
+    width: 40%;
+    flex-shrink: 0;
+}
+
+.timeline-image-box img {
+    width: 95%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: opacity 0.4s ease;
+}
+
+.timeline-description-box {
+    flex-grow: 0.5;
+}
+
+.timeline-description-box p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    color: #e0e0e0;
+    transition: opacity 0.4s ease;
+}
+
+/* THANH ĐIỀU HƯỚNG */
+.timeline-navigation {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 11;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-image: linear-gradient(to right, #fff 50%, transparent 50%);
+    background-size: 8px 2px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.timeline-milestone {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    transition: all 0.3s ease;
+}
+
+.label {
+    position: absolute;
+    top: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.timeline-milestone.active .dot {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+.timeline-milestone.active .label,
+.timeline-milestone:hover .label {
+    color: var(--primary-color);
+}
+
+.timeline-milestone:hover .dot {
+    background: var(--primary-color);
+}
+
+/* --- CSS CHO CÁC PHẦN CÒN LẠI --- */
+.content-below-timeline {
+    margin-top: 40px;
+}
+
+.content-card,
+.sidebar-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+
+.sidebar .sidebar-card:last-child {
+    margin-bottom: 0;
+}
+
+.itinerary .tour-meta {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.itinerary .tour-meta strong {
+    font-weight: 700;
+}
+
+.itinerary .tour-meta .price {
+    color: var(--primary-color);
+}
+
+.itinerary-tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.day-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 8px 15px;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.day-tab.active {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.itinerary-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.itinerary-content.active {
+    display: block;
+}
+
+.itinerary-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.itinerary-content li {
+    padding: 8px 0 8px 25px;
+    position: relative;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+}
+
+.itinerary-content li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    top: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sidebar-card h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.sidebar-card h5 {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.btn-book {
+    background: var(--primary-color);
+    border: none;
+    color: #000;
+    font-weight: 700;
+    padding: 12px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn-book:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.review-text {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+}
+
+.review-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.review-gallery img {
+    width: 100%;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.review-actions a {
+    color: #c0c0c0;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.review-actions a:hover {
+    color: var(--primary-color);
+}
+
+.suggested-tours h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.suggested-tours .tour-card {
+    background: #ffffff;
+    color: #333;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    height: 180px; 
+}
+
+.suggested-tours .tour-card img {
+    width: 45%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.suggested-tours .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+}
+
+.suggested-tours h5 {
+    color: #000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.suggested-tours p {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 5px 0 0 0;
+}
+
+.suggested-tours .details-link {
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.suggested-tours .details-link i {
+    background: var(--primary-color);
+    color: #000;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.suggested-tours .details-link:hover i {
+    transform: scale(1.1);
+}
+
+.suggested-tours .details-link span {
+    flex-grow: 1;
+}
+
+.suggested-tours .details-link i {
+    flex-shrink: 0;
+}
+#suggested-tours-slider {
+    max-width: 50%; 
+    margin: 0 auto;  
+}
+
+/* ============================================= */
+/* === SỬA TIMELINE THÀNH THANH TRƯỢT NGANG (MOBILE) === */
+/* ============================================= */
+@media (max-width: 768px) {
+
+  /* 1. Biến thanh điều hướng thành khu vực cuộn được */
+  .timeline-navigation {
+    justify-content: flex-start; /* Không dàn đều nữa, xếp từ trái qua */
+    overflow-x: auto;            /* CHO PHÉP CUỘN NGANG */
+    padding: 0 30px;             /* Tạo khoảng trống 2 bên lề để không bị sát mép */
+    
+    /* Ẩn thanh cuộn đi cho đẹp */
+    -ms-overflow-style: none;    /* IE and Edge */
+    scrollbar-width: none;       /* Firefox */
+  }
+
+  .timeline-navigation::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+
+  /* 2. Cho mỗi cột timeline chiếm khoảng 40% chiều rộng màn hình */
+  .timeline-milestone {
+      flex: 0 0 40%; /* Quan trọng: Không co, không giãn, rộng 40% */
+  }
+
+  /* 3. Kéo dài đường gạch nối để nó cuộn theo */
+  .timeline-line {
+    width: 1000px; /* Đặt một chiều rộng rất lớn để nó dài ra và cuộn theo */
+    left: 30px;    /* Căn lề trái khớp với padding của container */
+    right: auto;   /* Bỏ thuộc tính right đi */
+    background-image: linear-gradient(to right, #fff 50%, transparent 50%); /* Dùng lại gạch chấm thay vì gạch thẳng */
+    background-size: 8px 2px;
+  }
+
+  /* 4. Căn chỉnh lại hộp nội dung phía trên cho cân đối */
+  .new-timeline-slider {
+    padding-top: 220px; /* Giảm khoảng trống phía trên một chút */
+  }
+  .timeline-content-wrapper {
+    width: calc(100% - 40px); /* Cho chiều rộng gần bằng màn hình */
+    left: 20px;               /* Căn giữa */
+    max-width: none;
+    margin: 0 auto; /* Thêm để chắc chắn căn giữa */
+  }
+  .timeline-image-box img {
+    height: 120px; /* Giảm chiều cao ảnh cho gọn hơn */
+  }
+
+}
+
+/* Tinh chỉnh cho màn hình nhỏ hơn nữa */
+@media (max-width: 576px) {
+    .timeline-milestone {
+        flex: 0 0 60%; /* Cho mỗi cột chiếm 60% để dễ nhìn hơn */
+    }
+}

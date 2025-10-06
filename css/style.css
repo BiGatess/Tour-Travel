@@ -1,0 +1,386 @@
+/* --- HEADER --- */
+header .navbar.navbar-dark {
+    background: transparent !important;
+    backdrop-filter: none;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+header .navbar-nav .nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    position: relative;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+header .navbar-nav .nav-link:hover {
+    color: #fbd431;
+}
+
+header .navbar-nav .nav-link.active {
+    color: #fbd431 !important;
+}
+/* --- GLOBAL & FONTS --- */
+:root {
+    --transition-duration: 0.7s;
+    --timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --yellow-color: #FFDA22;
+}
+
+body.page-home {
+    background-color: #000;
+    color: white;
+    overflow: hidden;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* --- VIDEO BACKGROUND & OVERLAY --- */
+.background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Đẩy ra sau cùng */
+    filter: brightness(0.4);
+}
+
+.tour-slider-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* --- MAIN LAYOUT --- */
+.tour-slider-section {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 100px 50px 50px 50px;
+    box-sizing: border-box;
+}
+
+.left-column,
+.right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- LEFT COLUMN --- */
+.left-column {
+    padding-left: 80px;
+    position: relative;
+}
+
+.timeline {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timeline-dot {
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border-radius: 50%;
+    border: 2px solid white;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.timeline-dot.active {
+    transform: scale(1.8);
+    background-color: var(--yellow-color);
+    border-color: var(--yellow-color);
+}
+
+.tour-info .number {
+    font-size: 80px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.15);
+    line-height: 1;
+}
+
+.tour-info .title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 90px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-top: -15px;
+}
+
+.tour-info .description {
+    margin-top: 20px;
+    max-width: 450px;
+    line-height: 1.7;
+    color: #ddd;
+    font-weight: 300;
+}
+
+.tour-info .details-button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background-color: var(--yellow-color);
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    display: inline-block;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.tour-info .details-button:hover {
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+.fadeable {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* === RIGHT COLUMN === */
+.right-column {
+    align-items: center;
+    position: relative;
+}
+
+.circular-slider-wrapper {
+    --size-circle: 385px;
+    width: calc(var(--size-circle) + 320px);
+    height: calc(var(--size-circle) + 320px);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.circles .circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-image: linear-gradient(to right, #ffffff 0%, #ffffff9a 50%, #ffffff27 100%);
+    padding: 1px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.circles .circle.circle1 {
+    width: calc(var(--size-circle) + 0px);
+    height: calc(var(--size-circle) + 0px);
+}
+
+.circles .circle.circle2 {
+    width: calc(var(--size-circle) + 160px);
+    height: calc(var(--size-circle) + 160px);
+}
+
+.pagination-tour {
+    position: absolute;
+    inset: 0;
+}
+
+/* slide-item là container xoay */
+.slide-item {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transition: transform var(--transition-duration) ease;
+    transform: rotate(calc((var(--rotate, 0deg) + 90deg) * -1));
+}
+
+.slide-content {
+    --width: 400px;
+    width: var(--width);
+    height: var(--width);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, var(--translateY, 0)) 
+               rotate(calc(var(--rotate, 0deg) + 90deg)) 
+               scale(var(--scale, 1));
+    transition: transform var(--transition-duration) ease,
+                opacity var(--transition-duration) ease;
+    opacity: var(--opacity, 1);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.slide-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    z-index: -1;
+}
+
+.slide-text {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    z-index: 1;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s ease;
+}
+
+.tour-name {
+    font-size: 42px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tour-duration {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 17px;
+}
+
+/* Ẩn text trên các slide nhỏ */
+.slide-item:not([data-position="pos1"]) .slide-text {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0s ease, opacity .5s ease;
+}
+
+/* --- SLIDE POSITIONS --- */
+.slide-item[data-position="pos1"] {
+    --rotate: 0deg;
+    --scale: 0.9;
+    --translateY: -50%;
+    --opacity: 1;
+    z-index: 2;
+}
+
+.slide-item[data-position="pos2"] {
+    --rotate: -71deg;
+    --scale: 0.35;
+    --translateY: -165px;
+    --opacity: 0.8;
+}
+
+.slide-item[data-position="pos3"] {
+    --rotate: -124deg;
+    --scale: 0.30;
+    --translateY: -205px;
+    --opacity: 0.45;
+}
+
+.slide-item[data-position="pos4"] {
+    --rotate: -170deg;
+    --scale: 0.34;
+    --translateY: -145px;
+    --opacity: 0.20;
+}
+
+.slide-item[data-position="pos5"] {
+    --rotate: -236deg;
+    --scale: 0.48;
+    --translateY: -176px;
+    --opacity: 0.50;
+}
+
+.slide-item[data-position="pos6"] {
+    --rotate: -295deg;
+    --scale: 0.40;
+    --translateY: -180px;
+    --opacity: 0.70;
+}
+
+.slide-item[data-position="pos0"] {
+    --rotate: 65deg;
+    --scale: 0.40;
+    --translateY: -180px;
+    --opacity: 0.70;
+}
+
+.slide-item[data-position="pos7"] {
+    --rotate: -360deg;
+    --scale: 1;
+    --translateY: -50%;
+    --opacity: 1;
+}
+
+/* Tắt transition khi nhảy cóc */
+.slide-item.no-transition {
+    transition: none !important;
+}
+
+.slide-item.no-transition .slide-content {
+    transition: transform 0s, opacity 0s !important;
+}
+
+/* --- NAVIGATION BUTTONS --- */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.slider-nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    font-size: 22px;
+    transition: transform 0.2s ease;
+}
+
+.slider-nav button:hover {
+    transform: scale(1.2);
+    color: var(--yellow-color);
+}
