@@ -1,43 +1,20 @@
 <?php
-$tours_data = [
-    'danang' => [
-        'id' => 'danang',
-        'name' => 'TP. Đà Nẵng',
-        'description_short' => 'Được mệnh danh là "thành phố đáng sống nhất Việt Nam" nhờ không gian xanh – sạch – đẹp và sự phát triển năng động. Nơi đây nổi bật với những bãi biển tuyệt mỹ như Mỹ Khê, Non Nước...',
-        'card_image' => 'images/danang-cente.png',
-    ],
-    'sapa' => [
-        'id' => 'sapa',
-        'name' => 'Tour Sapa',
-        'description_short' => 'Sapa – viên ngọc quý của vùng núi Tây Bắc – từ lâu đã trở thành điểm đến lý tưởng cho những ai yêu thích thiên nhiên, muốn khám phá văn hóa bản địa và tìm kiếm không khí trong lành.',
-        'card_image' => 'images/sapa-cente.jpg',
-    ],
-    'dalat' => [
-        'id' => 'dalat',
-        'name' => 'Tour Đà Lạt',
-        'description_short' => 'Đà Lạt nằm trên cao nguyên Lâm Viên, được ví như “tiểu Paris giữa lòng Việt Nam” với khí hậu se lạnh quanh năm, cảnh quan thiên nhiên hữu tình và không gian lãng mạn.',
-        'card_image' => 'images/dalat-cente.jpg',
-    ],
-    'phuquoc' => [
-        'id' => 'phuquoc',
-        'name' => 'Tour Phú Quốc',
-        'description_short' => 'Phú Quốc là hòn đảo lớn nhất Việt Nam, được mệnh danh là \'đảo ngọc\' với vẻ đẹp hoang sơ, bãi biển trong xanh, cát trắng mịn và những rạn san hô đầy màu sắc.',
-        'card_image' => 'images/phuquoc-cente.jpg',
-    ],
-    'halong' => [
-        'id' => 'halong',
-        'name' => 'Tour Hạ Long',
-        'description_short' => 'Vịnh Hạ Long, di sản thiên nhiên thế giới được UNESCO công nhận, là một điểm đến không thể bỏ qua với hàng ngàn hòn đảo đá vôi hùng vĩ và làn nước xanh như ngọc.',
-        'card_image' => 'images/halong-cente.jpeg',
-    ],
-];
+$json_string = file_get_contents('data/tours.json');
+$all_tours = json_decode($json_string, true);
 
 $premium_tours = [];
 $counter = 1;
-foreach ($tours_data as $tour) {
-    $tour['number'] = str_pad($counter, 2, '0', STR_PAD_LEFT);
-    $premium_tours[] = $tour;
-    $counter++;
+if (is_array($all_tours)) {
+    foreach ($all_tours as $tour) {
+        $premium_tours[] = [
+            'id' => $tour['id'],
+            'name' => $tour['name'],
+            'description_short' => $tour['description_short'],
+            'card_image' => $tour['card_image'],
+            'number' => str_pad($counter, 2, '0', STR_PAD_LEFT)
+        ];
+        $counter++;
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -145,7 +122,7 @@ foreach ($tours_data as $tour) {
     </div>
 
     <script>
-        const toursData = <?php echo json_encode(array_values($premium_tours)); ?>;
+        const toursData = <?php echo json_encode(array_values($premium_tours), JSON_UNESCAPED_UNICODE); ?>;
     </script>
 
     <script src="js/destinations.js"></script>

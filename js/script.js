@@ -1,51 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    if (!document.body.classList.contains('page-home')) return;
-
-    const tourData = [
-        { 
-            title: "Phú Quốc", 
-            description: "Phú Quốc là hòn đảo lớn nhất Việt Nam, được mệnh danh là 'đảo ngọc' với vẻ đẹp hoang sơ, bãi biển xanh, cát trắng và khí hậu trong lành...", 
-            link: "tour-detail.php?id=phuquoc", 
-            duration: "4 Ngày 3 Đêm", 
-            centerImage: "images/phuquoc-center.jpg"
-        },
-        { 
-            title: "Hạ Long", 
-            description: "Vịnh Hạ Long, di sản thiên nhiên thế giới được UNESCO công nhận, là một điểm đến không thể bỏ qua với hàng ngàn hòn đảo đá vôi hùng vĩ...", 
-            link: "tour-detail.php?id=halong",
-            duration: "2 Ngày 1 Đêm", 
-            centerImage: "images/halong-center.jpg"
-        },
-        { 
-            title: "Đà Lạt", 
-            description: "Đà Lạt nằm trên cao nguyên Lâm Viên, được ví như “tiểu Paris giữa lòng Việt Nam” với khí hậu se lạnh quanh năm, cảnh quan thiên nhiên hữu tình...", 
-            link: "tour-detail.php?id=dalat",
-            duration: "2 ngày 1 đêm", 
-            centerImage: "images/dalat-center.jpg"
-        },
-        { 
-            title: "Sapa", 
-            description: "Sapa – viên ngọc quý của vùng núi Tây Bắc – từ lâu đã trở thành điểm đến lý tưởng cho những ai yêu thích thiên nhiên, muốn khám phá văn hóa...", 
-            link: "tour-detail.php?id=sapa",
-            duration: "2 Ngày 1 Đêm", 
-            centerImage: "images/sapa-center.jpg"
-        },
-        { 
-            title: "Sapa", 
-            description: "Sapa – viên ngọc quý của vùng núi Tây Bắc – từ lâu đã trở thành điểm đến lý tưởng cho những ai yêu thích thiên nhiên, muốn khám phá văn hóa...", 
-            link: "tour-detail.php?id=sapa",
-            duration: "2 Ngày 1 Đêm", 
-            centerImage: "images/sapa-center.jpg"
-        },
-        { 
-            title: "Đà Nẵng", 
-            description: "Được mệnh danh là 'thành phố đáng sống nhất Việt Nam' nhờ không gian xanh – sạch – đẹp và sự phát triển năng động...", 
-            link: "tour-detail.php?id=danang",
-            duration: "2 Ngày 1 Đêm", 
-            centerImage: "images/DANANG-1.png"
-        }
-        
-    ];
+    if (!document.body.classList.contains('page-home') || typeof tourData === 'undefined' || tourData.length === 0) return;
 
     const totalSlides = tourData.length;
     let currentIndex = 0;
@@ -61,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const allFadeableEls = document.querySelectorAll('.fadeable');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    const backgroundVideo = document.querySelector('.background-video');
 
     function init() {
         if (!sliderWrapper || !timeline) return;
@@ -94,15 +49,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
         addEventListeners();
         updateSliderPositions(0);
-        updateTextContent(0, true);
+        updateContent(0, true); // Đổi tên hàm
     }
 
-    function updateTextContent(index, isInitial = false) {
+    function updateContent(index, isInitial = false) {
+        const currentTour = tourData[index];
+        
+        // Cập nhật video nền
+        if (backgroundVideo && backgroundVideo.querySelector('source').src !== currentTour.background_video) {
+            backgroundVideo.style.opacity = '0';
+            setTimeout(() => {
+                backgroundVideo.querySelector('source').src = currentTour.background_video;
+                backgroundVideo.load();
+                backgroundVideo.play();
+                backgroundVideo.style.opacity = '1';
+            }, 350);
+        }
+
+        // Cập nhật nội dung text
         if (!isInitial) {
             allFadeableEls.forEach(el => el.classList.add('fade-out'));
         }
         setTimeout(() => {
-            const currentTour = tourData[index];
             tourNumberEl.textContent = currentTour.number;
             tourTitleEl.textContent = currentTour.title;
             tourDescriptionEl.textContent = currentTour.description;
@@ -129,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAnimating = true;
 
         const nextIndex = (currentIndex + 1) % totalSlides;
-        updateTextContent(nextIndex);
+        updateContent(nextIndex);
 
         const activeSlide = sliderWrapper.querySelector('[data-position="pos1"]');
         if (activeSlide) activeSlide.dataset.position = 'pos7'; // Vị trí thoát ảo
@@ -158,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAnimating = true;
 
         const prevIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-        updateTextContent(prevIndex);
+        updateContent(prevIndex);
 
         const slideToWrap = sliderWrapper.querySelector(`[data-position="pos${totalSlides}"]`);
         if (slideToWrap) {
@@ -192,8 +160,9 @@ document.addEventListener('DOMContentLoaded', function() {
             dot.addEventListener('click', () => {
                 if (isAnimating) return;
                 const newIndex = parseInt(dot.dataset.index, 10);
+                if (newIndex === currentIndex) return;
                 updateSliderPositions(newIndex);
-                updateTextContent(newIndex);
+                updateContent(newIndex);
             });
         });
         

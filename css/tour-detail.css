@@ -477,3 +477,84 @@ body {
         flex: 0 0 60%; /* Cho mỗi cột chiếm 60% để dễ nhìn hơn */
     }
 }
+/* ============================================= */
+/* === CSS CHO FORM ĐẶT TOUR (MODAL) - V2 === */
+/* ============================================= */
+#bookingModal .modal-content {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    border: none;
+    color: #333;
+    /* Thêm font-family để đảm bảo cả form dùng chung 1 font */
+    font-family: 'Montserrat', sans-serif;
+}
+
+#bookingModal .modal-body {
+    padding: 2rem;
+    position: relative;
+}
+
+#bookingModal .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    opacity: 1;
+}
+
+.booking-form .form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.25rem;
+}
+
+/* --- ĐÂY LÀ PHẦN QUAN TRỌNG NHẤT --- */
+.booking-form .form-control,
+.booking-form .form-select {
+    border: 1px solid #ddd;
+    border-left: none;
+    border-radius: 0 0.375rem 0.375rem 0;
+    padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* 3. LÀM ĐẸP CHỮ MỜ (PLACEHOLDER) */
+.booking-form .form-control::placeholder {
+    color: #aaa;
+    font-weight: 400; /* Chữ mờ nên mảnh hơn chữ thật */
+}
+
+.booking-form .form-control:focus,
+.booking-form .form-select:focus {
+    box-shadow: none;
+    border-color: var(--primary-color);
+}
+
+.booking-form .input-group-text {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-right: none;
+    border-radius: 0.375rem 0 0 0.375rem;
+    color: #888;
+}
+
+.booking-form .btn-submit-booking {
+    background-color: var(--primary-color);
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.booking-form .btn-submit-booking:hover {
+    background-color: #333;
+    color: var(--primary-color);
+}

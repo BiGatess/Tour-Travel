@@ -1,0 +1,22 @@
+[
+  {
+    "id": "phuquoc",
+    "background_video": "images/PHUQUOC.mp4"
+  },
+  {
+    "id": "halong",
+    "background_video": "images/HALONG.mp4"
+  },
+  {
+    "id": "dalat",
+    "background_video": "images/DALAT.mp4"
+  },
+  {
+    "id": "sapa",
+    "background_video": "images/SAPA.mp4"
+  },
+  {
+    "id": "danang",
+    "background_video": "images/DANANG.mp4"
+  }
+]
